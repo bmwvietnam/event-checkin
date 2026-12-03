@@ -34,7 +34,7 @@ function check(){
     $('.loading').show();
      $('.h1-name').hide();
        $('.check').hide();
-    $.ajax({url: "https://script.google.com/macros/s/AKfycbxi2cRjVYQmKtyWRKZXu2Z_ZOwltck16pOWp3QI8qc3VTLDf44hdjMjO1QiyPiAreNCGw/exec?id=" + c, success:    function(result){
+    $.ajax({url: "https://script.google.com/macros/s/AKfycbw6qCxOfBh2g-fLxZbwZGeBf7BM8DdebhthM-d-MD5XByK3uQ9oSDzG23lCgfA52SIL/exec?id=" + c, success:    function(result){
    data =JSON.parse(JSON.stringify(result));
       //var $div1 = jQuery("<div id='div1' style='display:none'>"+result+"</div>");
       //jQuery("body").append($div1);
@@ -122,7 +122,7 @@ function check(){
     $('.loading').show();
 
     var checkinstt = localStorage.getItem('checkinstt');
-    var surveyLink = "https://docs.google.com/forms/d/e/1FAIpQLSeePxNwbAMOhCEKvIUx2C63ST6HDWil4dHpIbpSgT5gaSJC8Q/viewform?usp=pp_url&entry.1493832941=" + checkinstt +
+    var surveyLink = "https://docs.google.com/forms/d/e/1FAIpQLSdopsLHd5xKkNG1PoQ6S-jBHu9Uy66tBpgiZv4Wy-gg9MOm4g/viewform?usp=pp_url&entry.1493832941=" + checkinstt +
         "&entry.1645529580=" + localStorage.getItem('checkinhoten') +
         "&entry.16223579=" + localStorage.getItem('checkinsdt');
     
