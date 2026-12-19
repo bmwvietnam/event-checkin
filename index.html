@@ -3,40 +3,13 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>  
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-<title>CHECK-IN | LIVE THE M</title>
-<link rel="icon" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon.ico"/>
-  
-  <link rel="shortcut icon" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon.ico"/>
-  
-  <link rel="icon" media="(prefers-color-scheme:dark)" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon-dark-mode.ico"/>
-  
-  <link rel="shortcut icon" media="(prefers-color-scheme:dark)" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon-dark-mode.ico"/>
-  
-  <link rel="icon" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon.ico"/>
-  
-  <link rel="shortcut icon" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon.ico"/>
-  
-  <link rel="icon" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon.svg"/>
-  
-  <link rel="mask-icon" color="#16171A" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/favicon/favicon-safari.svg"/>
-  
-  <link rel="apple-touch-icon" sizes="57x57" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-57x57.png"/>
-  
-  <link rel="apple-touch-icon" sizes="60x60" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-60x60.png"/>
-  
-  <link rel="apple-touch-icon" sizes="72x72" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-72x72.png"/>
-  
-  <link rel="apple-touch-icon" sizes="76x76" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-76x76.png"/>
-  
-  <link rel="apple-touch-icon" sizes="114x114" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-114x114.png"/>
-  
-  <link rel="apple-touch-icon" sizes="120x120" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-120x120.png"/>
-  
-  <link rel="apple-touch-icon" sizes="144x144" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-144x144.png"/>
-  
-  <link rel="apple-touch-icon" sizes="152x152" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-152x152.png"/>
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="https://www.bmw-motorcycles.vn/etc.clientlibs/mnm/mnmnsc/clientlibs/global/resources/images/common/apple-icon-180x180.png"/>
+<title>CHECK-IN | PICKLE TO CONNECT</title>
+<!-- favicons start -->
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://d35wmn7bemzfye.cloudfront.net/016cb055e264cba17dedfeab958d53e1983cc9af/1747652511/images/ico/apple-touch-icon-144-precomposed.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://d35wmn7bemzfye.cloudfront.net/016cb055e264cba17dedfeab958d53e1983cc9af/1747652511/images/ico/apple-touch-icon-114-precomposed.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://d35wmn7bemzfye.cloudfront.net/016cb055e264cba17dedfeab958d53e1983cc9af/1747652511/images/ico/apple-touch-icon-72-precomposed.png">
+<link rel="apple-touch-icon-precomposed" sizes="57x57" href="https://d35wmn7bemzfye.cloudfront.net/016cb055e264cba17dedfeab958d53e1983cc9af/1747652511/images/ico/apple-touch-icon-57-precomposed.png">
+<link rel="shortcut icon" type="image/x-icon" href="https://d35wmn7bemzfye.cloudfront.net/016cb055e264cba17dedfeab958d53e1983cc9af/1747652511/images/ico/favicon.ico">        <!-- favicons end -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNV8BGYG71"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -54,6 +27,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script>
   var data;
+// Thu nhỏ tên VĐV cho vừa 1 hàng mỗi người; tên quá dài ở cỡ nhỏ nhất thì mới xuống hàng
+function fitNames(){
+  var h = document.querySelector('#loginform.checked-in .h2-title h1');
+  if (!h) return;
+  var size = 20, min = 11;
+  h.style.whiteSpace = 'pre';
+  h.style.setProperty('font-size', size + 'px', 'important');
+  while (h.scrollWidth > h.clientWidth && size > min) {
+    size -= 0.5;
+    h.style.setProperty('font-size', size + 'px', 'important');
+  }
+  if (h.scrollWidth > h.clientWidth) h.style.whiteSpace = 'pre-line';
+}
+window.addEventListener('resize', fitNames);
+if (document.fonts) document.fonts.addEventListener('loadingdone', fitNames);
 function check(){
    
   var c= $('#txt-sdt').val();
@@ -61,7 +49,7 @@ function check(){
     $('.loading').show();
      $('.h1-name').hide();
        $('.check').hide();
-    $.ajax({url: "https://script.google.com/macros/s/AKfycbwwycpIIX1ikNSGlXbqqRHYa0Ho8rl2_By4_ejwxrB-tTOuACQw0rhgyZs-1c-uO94DFg/exec?id=" + c, success:    function(result){
+    $.ajax({url: "https://script.google.com/macros/s/AKfycbxyFZuA_mSasBAKMiVP9v4froT1i09q9brY6DX5S6n7Uk7k_qEEXFeRQoDgahW6f2ey/exec?id=" + c, success:    function(result){
    data =JSON.parse(JSON.stringify(result));
       //var $div1 = jQuery("<div id='div1' style='display:none'>"+result+"</div>");
       //jQuery("body").append($div1);
@@ -72,19 +60,18 @@ function check(){
          $('.check input').attr('value','CHECK-IN');
         try {
        
-             $('.welcome h3').html("Chào mừng bạn đến với<br>LIVE THE M<br><br>");
-			 $('.h2-title h1').text(data[2] + " " + data[3]);
-            // $('.h2-title h2').text("Thương hiệu: " + data[6]);
-            // $('.lien-he h3').text("" + data[7]);
-			 $('.khung-gio h3').html("<br>Mã lái thử / Lucky Draw:");
+             $('.h2-title h1').text(String(data[6]).replace(/\r\n?/g, '\n'));
+			//$('.h2-title h1').text(data[2] + " " + data[3]);
+            // $('.h2-title h2').text("Thương hiệu: " + data[5]);
+             $('.lien-he h3').text("MÃ ĐỘI");
        localStorage.setItem('checkinsdt',c);
        localStorage.setItem('checkindanhxung',data[2]);
        localStorage.setItem('checkinhoten',data[3]);
-     //  localStorage.setItem('checkinthuonghieu',data[6]);
-       localStorage.setItem('checkindongxe',data[7]);
-	   localStorage.setItem('checkinkhunggio',data[10]);
+       localStorage.setItem('checkinthuonghieu',data[5]);
+       localStorage.setItem('checkindongxe',data[6]);
        localStorage.setItem('checkinstt',data[11]);
        localStorage.setItem('hoanthanh',data[13]);
+	   $('#loginform').css('top', '28vh');
  $('.check').show();
           $('.checkout').show();
     if (  localStorage.getItem('checkinstt')!=''&& localStorage.getItem('checkinstt')!='undefined') {
@@ -92,7 +79,7 @@ function check(){
 	  if (data[17].length!='') {
 	   $('.lien-he h3').html('Lần 1:' + ' ' + data[11] + ' (Đã hoàn thành)' + '<br>' + 'Lần 2:' + ' ' + data[17] + ' (Chờ lái thử)');
 	  } else {
-                     $('.lien-he h3').text(data[7] + ' (Stt ' + data[11] + ')');
+                     $('.lien-he h3').text(data[7] + ' (Mã đội: ' + data[5] + ')');
 
        $('.h1-stt h1').html('Đã hoàn thành!<br>Kính chúc Quý khách một ngày tốt lành.');
        $('.h1-stt h1').addClass('importantRule');
@@ -100,11 +87,17 @@ function check(){
         }
          $('.check').hide();
       $('.checkout').show();
+	  $('.result').show();
+	  $('#loginform').css('top', '35vh');
     } else {
-      $('.h1-stt h1').text(data[11]);
+      $('.welcome').show();
+      $('.h1-stt h1').text(data[5]);
           $('.check').hide();
       $('.checkout').show();
       $('.survey').show();
+	  $('.result').show();
+	  $('#loginform').css('top', '').addClass('checked-in');
+	  fitNames();
     }
     }
      } catch {
@@ -126,13 +119,12 @@ function check(){
        localStorage.setItem('checkinthuonghieu','');
        localStorage.setItem('checkindongxe','');
        localStorage.setItem('checkinstt','');
-	   localStorage.setItem('checkinkhunggio','');
        location.href=location.pathname;
        }
  function checkin(){
        $('.check').hide();
-   $('.checkout').hide();
-        $('.loading').show();
+       $('.checkout').hide();
+       $('.loading').show();
  
         // $.ajax({url: "https://docs.google.com/forms/d/e/1FAIpQLSfPaZaeT6O9BK2Mq473PULMkWLQyNDrTxf4xt4hzxwDbW0gxg/formResponse?usp=pp_url&entry.1881844914="+ localStorage.getItem('checkindanhxung')+"&entry.8358915="+ localStorage.getItem('checkinhoten')+"&entry.1694764995="+ localStorage.getItem('checkinsdt')+"&entry.1376677248="+ localStorage.getItem('checkindongxe')+""}).failure();
 
@@ -146,8 +138,9 @@ function check(){
     $('.checkout').hide();
     $('.loading').show();
 
-    var checkinstt = localStorage.getItem('checkinstt');
-    var surveyLink = "https://docs.google.com/forms/d/e/1FAIpQLSc2nlSGgsh12ufUVolspq17-7wlJ1iMu8YLIL6MpiP7XyyXLQ/viewform?usp=pp_url&entry.1493832941=" + checkinstt +
+    var checkinthuonghieu = localStorage.getItem('checkinthuonghieu');
+	var checkinstt = localStorage.getItem('checkinstt');
+    var surveyLink = "https://docs.google.com/forms/d/e/1FAIpQLSezKrryBJCrFPXpu8rhjnnLPhMWdBM146GaqBAxueQRijwvMQ/viewform?usp=pp_url&entry.1493832941=" + checkinthuonghieu +
         "&entry.1645529580=" + localStorage.getItem('checkinhoten') +
         "&entry.16223579=" + localStorage.getItem('checkinsdt');
     
@@ -173,7 +166,7 @@ function check(){
   </script>
   <style>
     .main {
-      width:550px;height:1000px;position:relative;margin:auto;background:url(https://drive.google.com/thumbnail?id=1ilYktNT388mPJQhbA7iWMK3xkemNWauM&sz=w1600);background-repeat:no-repeat;    background-size: cover; 
+      width:550px;height:1000px;position:relative;margin:auto;background:url(https://drive.google.com/thumbnail?id=17ZUIuTTPW7LWOXop3F_CapEDGqR7RSY9&sz=w1600);background-repeat:no-repeat;    background-size: cover; 
       max-height:100vh; overflow:hidden;background-position:center top;
     }
     .importantRule { font-size: 13px !important; padding: 10px 5px;    color: #daffd0;}
@@ -249,14 +242,57 @@ function check(){
     width: 90%;
     margin-left: 5%;
     padding: 30 0;
-    background: linear-gradient(to bottom, #131e32fc, #38302ae0);
+    background: linear-gradient(to bottom, #2977b9cf, #2977b900);
     border-radius: 20px;
-    top: 28vh;
+    top: 38vh;
     }
     .loading {
       text-align:center;
       font-size:10pt;
       display:none;
+    }
+    /* Màn hình sau khi check-in thành công */
+    #loginform.checked-in {
+      --gap: clamp(8px, 2.6vh, 28px);
+      top: 22vh;
+      box-sizing: border-box;
+      padding: var(--gap) 0;
+    }
+    .checked-in .welcome {
+      font-size: clamp(20px, 3vh, 28px);
+      line-height: 1.2;
+      letter-spacing: 3px;
+      text-indent: 3px;
+      margin-bottom: calc(var(--gap) * .6);
+    }
+    .checked-in .h2-title h1 {
+      margin: 0 16px !important;
+      line-height: 1.6;
+    }
+    .checked-in .lien-he { padding-top: var(--gap) !important; }
+    .checked-in .lien-he h3 {
+      font-size: 14px !important;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      margin-bottom: 4px !important;
+      opacity: .85;
+    }
+    .checked-in .h1-stt h1 {
+      font-size: clamp(56px, 10vh, 92px) !important;
+      line-height: 1.1;
+    }
+    @media only screen and (min-width: 601px) {
+      #loginform.checked-in { top: 28vh; }
+    }
+    .checked-in .result > br { display: none; }
+    .checked-in .result { padding-top: calc(var(--gap) * .8); }
+    .checked-in .checkout { padding-top: 0 !important; }
+    .checked-in .result a, .checked-in .survey a, .checked-in .checkout a {
+      box-sizing: border-box;
+      width: 60% !important;
+      margin: 0 0 clamp(8px, 1.2vh, 12px) !important;
+      padding: clamp(8px, 1.2vh, 12px) 10px !important;
+      line-height: 18px;
     }
   </style>
 </head>
@@ -276,24 +312,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id=loginform>
 <div class='h1-name' style='width: 100%;text-align: center;  text-transform:uppercase;font-size: 11pt; '>
   <input type="text" id='txt-sdt' style="width: 80%; padding: 10px;   text-align: center;color:rgb(25, 25, 25)" placeholder='Nhập SĐT của quý khách'><BR><br>
-  <a onclick='check()' href='#' style='padding: 10px;    width: 69%;    margin-top: 0px;margin-bottom: 20px;text-transform:none;font-size: 10pt;    border: 1px solid white;
+  <a onclick='check()' href='#' style='background-color: #1c69d4; padding: 10px;    width: 69%;    margin-top: 0px;margin-bottom: 0px;text-transform:none;font-size: 10pt;    border: 1px solid #1c69d4;
     padding: 10px 0px; text-decoration: none; position:relative; display: block; left: 50%; transform: translate(-50%, 0);'><i></i>CHECK-IN</a><BR>	
   <!--<input type='button' value='CHECK-IN' style='    background-color: rgb(28, 105, 212);padding: 10px;width: 80%;margin-top: 20px;margin-bottom: 20px;' onclick='check()'><br>-->
-  <a href='https://livethem.event-bmw.vn/' style='padding: 10px;width: 60%;margin-top: 30px;text-transform:none;font-size: 10pt; text-decoration: none;'>Đăng ký tham gia</a>
+  <!--<a href='https://pickleyourdrive.event-bmw.vn/' style='padding: 10px;width: 60%;margin-top: 30px;text-transform:none;font-size: 10pt; text-decoration: none;'>Đăng ký tham gia</a>-->
 
   </div>
  
   <div class='h2-title' style='width: 100%;text-align: center;margin: 0;     padding-top: 0px;   font-size: 13pt;    ;'>
-    <div class='welcome' style='width: 100%;text-align: center;margin: 0;    font-size: 9pt;   ' >
-      <h3  style='margin: 0;font-size: 12pt;'>  </h3>
-    </div>
-      <h1 style='margin: 0; text-transform: uppercase;'>  </h1>
-      <h2  style='margin: 0;font-size: 14pt;'>  </h2>
-    <div class='lien-he' style='width: 100%;text-align: center;margin: 0;    font-size: 9pt;   ' >
-      <h3  style='margin: 0;font-size: 12pt;'>  </h3>
-    </div>
-	<div class='khung-gio' style='width: 100%;text-align: center;margin: 0;    font-size: 9pt;   ' >
-      <h3  style='margin: 0;font-size: 10pt;'>  </h3>
+      <div class='welcome' style='display:none;'>WELCOME</div>
+      <h1 style='margin: 0; text-transform: uppercase; white-space: pre-line;'></h1>
+  <h2  style='margin: 0;font-size: 14pt;'>
+   
+  </h2>
+     <div class='lien-he' style='width: 100%;text-align: center;margin: 0; padding-top:10px;    font-size: 9pt;   ' >
+      <h3  style='margin: 0;font-size: 14pt;'>  </h3>
     </div>
     </div>
  <div class='h1-stt' style='width: 100%;text-align: center;margin: 0;     font-size: 36pt;   '>
@@ -305,13 +338,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div style='text-align:center;display:none' class='check' />
    <input type='button' value='CHECK-IN' style='    background-color: rgb(28, 105, 212);    padding: 10px;    width: 60%;    margin-top: 30px;margin-bottom: 10px;' onclick='checkin()'><br>
   </div>
-  <!--<div style='text-align:center; position: relative; display:none' class='survey' />
+  <div style='text-align:center; position: relative; display:none' class='result' />
+  <br>
+   <a href='https://livescore.event-bmw.vn' style='padding: 10px;    width: 50%;    margin-top: 0px;margin-bottom: 10px;text-transform:none;font-size: 10pt;    border: 1px solid #ffffff; padding: 10px 10px; text-decoration: none; position: relative; transform: translate(-50%,0%); left: 50%; display: block; background-color: #ffffff; color:#262626'><i></i>Xem kết quả thi đấu</a>
+   </div>
+       <div style='text-align:center; position: relative; display:none' class='survey' />
    <!--<input type='button' value='Đánh giá về chương trình' style='    background-color: rgb(28, 105, 212);    padding: 10px;    width: 60%;    margin-top: 30px;margin-bottom: 10px;' onclick='survey()'><br>-->
-   <!--<br><a onclick='survey()' href='#' style='padding: 10px;    width: 50%;    margin-top: 0px;margin-bottom: 20px;text-transform:none;font-size: 10pt;    border: 1px solid #ffffff; padding: 10px 10px; text-decoration: none; position: relative; transform: translate(-50%,0%); left: 50%; display: block; background-color: #0065ac;'><i></i>Đánh giá về chương trình</a>
-  </div>-->
+   
+  
+   <a onclick='survey()' href='#' style='padding: 10px;    width: 50%;    margin-top: 0px;margin-bottom: 20px;text-transform:none;font-size: 10pt;    border: 1px solid #1c69d4; padding: 10px 10px; text-decoration: none; position: relative; transform: translate(-50%,0%); left: 50%; display: block; background-color: #1c69d4;'><i></i>Đánh giá về chương trình</a>
+  </div>
   <div style='text-align:center;display:none; position: relative; padding-top: 10px;' class='checkout' />
         
-    <a onclick='checkout()' href='#' style='padding: 10px;    width: 50%;    margin-top: 0px;text-transform:none;font-size: 10pt;    border: 1px solid white; padding: 10px 10px; text-decoration: none; position: relative; transform: translate(-50%,0%); left: 50%; display: block'><i></i>QUAY LẠI</a>
+    <a onclick='checkout()' href='#' style='padding: 10px;    width: 50%;    margin-top: 0px;text-transform:none;font-size: 10pt;    border: 1px solid rgba(255,255,255,.6); padding: 10px 10px; text-decoration: none; position: relative; transform: translate(-50%,0%); left: 50%; display: block'><i></i>LOG OUT</a>
   
   </div>
 </div>
@@ -319,3 +358,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </body>
 
 </html>
+
